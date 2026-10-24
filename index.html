@@ -1,118 +1,162 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>জিহাদের গোপন রহস্য 🔍</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            overflow: hidden;
-        }
-        .card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            max-width: 450px;
-            width: 100%;
-            text-align: center;
-            position: relative;
-        }
-        h2 {
-            color: #11998e;
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-        p {
-            color: #444;
-            font-size: 1.2rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            font-weight: 500;
-        }
-        .btn-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            min-height: 60px;
-        }
-        button {
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-            transition: transform 0.1s ease;
-        }
-        #yesBtn {
-            background-color: #28a745;
-            color: white;
-        }
-        #yesBtn:hover {
-            background-color: #218838;
-            transform: scale(1.05);
-        }
-        #noBtn {
-            background-color: #dc3545;
-            color: white;
-            position: absolute;
-        }
-        .result {
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shad Quiz 😂</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .quiz-card {
+      width: 90%;
+      max-width: 420px;
+      padding: 35px 22px;
+      background: white;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 15px 40px #0003;
+    }
+
+    h1 {
+      color: #6c45bd;
+      font-size: 28px;
+    }
+
+    .question {
+      font-size: 23px;
+      font-weight: bold;
+      margin: 30px 0;
+      color: #222;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 25px;
+      min-height: 55px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      transition: background 0.2s;
+    }
+
+    #yesBtn {
+      background: #20b86a;
+    }
+
+    #yesBtn:hover {
+      background: #159653;
+    }
+
+    #noBtn {
+      background: #f04444;
+      position: relative;
+      z-index: 10;
+      touch-action: manipulation;
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #20a45b;
+    }
+
+    .emoji {
+      font-size: 45px;
+    }
+  </style>
 </head>
+
 <body>
+  <div class="quiz-card">
+    <div class="emoji">😂 🤔</div>
 
-    <div class="card">
-        <!-- Question Section -->
-        <div id="quizSection">
-            <h2>🚨 সত্য প্রকাশ!</h2>
-            <p>জিহাদ কি আসলেই একজন চরম নারীলোভী?</p>
-            <div class="btn-container">
-                <button id="yesBtn" onclick="showResult()">হ্যাঁ, ১০০% সত্য! 😂</button>
-                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">না 😇</button>
-            </div>
-        </div>
+    <h1>FUN QUIZ</h1>
 
-        <!-- Result Section -->
-        <div id="resultSection" class="result">
-            <h2>🎉 প্রমাণ মিলে গেছে!</h2>
-            <p>জানতাম! সবাই জানে জিহাদ কেমন নারীলোভী! "না" অপশন তো তুই চাইলেও চাপতে পারবি না! 😜🤣</p>
-            <button id="yesBtn" onclick="location.reload()">আবার ট্রাই কর 🔄</button>
-        </div>
+    <div class="question">
+      Shad কি Gay?
     </div>
 
-    <script>
-        function moveButton() {
-            const noBtn = document.getElementById('noBtn');
-            // Calculate random positions within the window
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
-            
-            noBtn.style.position = 'fixed';
-            noBtn.style.left = `${x}px`;
-            noBtn.style.top = `${y}px`;
-        }
+    <div class="buttons">
+      <button id="yesBtn">1. Yes</button>
+      <button id="noBtn">2. No</button>
+    </div>
 
-        function showResult() {
-            document.getElementById('quizSection').style.display = 'none';
-            document.getElementById('resultSection').style.display = 'block';
-        }
-    </script>
+    <div id="result">
+      🎉 Correct Answer! 🎉
+      <p>You got it! 😂</p>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+
+    function escapeNo() {
+      const padding = 15;
+
+      const maxX = Math.max(
+        0,
+        window.innerWidth - noBtn.offsetWidth - padding * 2
+      );
+
+      const maxY = Math.max(
+        0,
+        window.innerHeight - noBtn.offsetHeight - padding * 2
+      );
+
+      const x = padding + Math.random() * maxX;
+      const y = padding + Math.random() * maxY;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Move away when the mouse approaches
+    noBtn.addEventListener("mouseenter", escapeNo);
+
+    // Also move away when clicked or tapped
+    noBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      escapeNo();
+    });
+
+    noBtn.addEventListener("touchstart", (event) => {
+      event.preventDefault();
+      escapeNo();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
 </body>
 </html>
